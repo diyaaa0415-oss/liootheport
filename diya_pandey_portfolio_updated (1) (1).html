@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4f1eb">
+<title>Diya Pandey | Digital Design Engineering Portfolio</title>
+<style>
+:root{--bg:#f4f1eb;--surface:#fffefa;--ink:#202b35;--muted:#66717b;--accent:#315b70;--accent2:#b47c55;--line:#e4ded4;--soft:#e8eef0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}.wrap{width:min(1100px,90%);margin:auto}
+nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-size:1.12rem;font-weight:750;letter-spacing:.04em}.brand span{color:var(--accent)}.navlinks{display:flex;gap:26px;color:var(--muted);font-size:.87rem}.navlinks a:hover{color:var(--accent)}
+.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:40px;align-items:center;padding:95px 0 100px;min-height:590px}.eyebrow{text-transform:uppercase;letter-spacing:2px;color:var(--accent);font-size:.72rem;font-weight:750}.hero h1{font-size:clamp(3rem,6.6vw,5.4rem);line-height:1.02;letter-spacing:-.06em;margin:18px 0}.hero h1 span{color:var(--accent)}.hero .lead{font-size:1.08rem;color:var(--muted);max-width:640px}.hero-meta{display:flex;flex-wrap:wrap;gap:9px;margin:25px 0}.pill{border:1px solid #d7dfe1;background:#f9fbfa;padding:8px 13px;border-radius:4px;font-size:.8rem;color:#40525d}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.btn{display:inline-block;background:var(--accent);color:white;padding:12px 19px;border-radius:4px;font-size:.88rem;font-weight:650}.btn.secondary{background:transparent;color:var(--accent);border:1px solid #9eafb6}.hero-art{height:340px;background:linear-gradient(145deg,#e5ecee,#f8f6f1);border:1px solid #dce3e3;border-radius:8px;display:grid;place-items:center;position:relative;overflow:hidden}.chip-art{width:190px;height:190px;border:2px solid #6d8793;background:#f9fbfa;display:grid;place-items:center;position:relative;box-shadow:12px 12px 0 #cbd7da}.chip-art:before,.chip-art:after{content:"";position:absolute;inset:-18px;border:1px dashed #91a5ac}.chip-art:after{inset:-35px;border-color:#b7c5c8}.chip-core{text-align:center;color:var(--accent);font-weight:800;letter-spacing:2px}.chip-core b{font-size:2.6rem;display:block}.orbit-label{position:absolute;bottom:22px;right:22px;color:#62737a;font-size:.75rem;letter-spacing:1px}
+section{padding:72px 0;border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}.section-head h2{font-size:clamp(1.9rem,4vw,2.8rem);letter-spacing:-.045em;margin:7px 0 0}.section-head p{max-width:380px;color:var(--muted);font-size:.9rem;margin:0}.profile{display:grid;grid-template-columns:.8fr 1.2fr;gap:16px}.profile-intro{background:var(--accent);color:white;border-radius:7px;padding:30px}.profile-intro .symbol{font-size:2.3rem}.profile-intro h3{font-size:1.45rem;margin:12px 0}.profile-intro p{color:#e0e8eb;font-size:.92rem}.details{display:grid;grid-template-columns:1fr 1fr;gap:12px}.detail{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:17px}.detail small{display:block;color:var(--muted);font-size:.75rem;margin-bottom:5px}.detail strong{font-size:.93rem;font-weight:650}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:22px;transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-3px);border-color:#9aafb7}.card .symbol{font-size:1.55rem}.card h3{font-size:1.02rem;margin:12px 0 5px}.card p{font-size:.87rem;color:var(--muted);margin:0}.timeline{display:grid;grid-template-columns:1fr 1fr;gap:14px}.step{background:var(--surface);border:1px solid var(--line);padding:24px;border-radius:6px}.year{font-size:.72rem;font-weight:800;letter-spacing:1.4px;color:var(--accent)}.step h3{margin:9px 0}.step p{color:var(--muted);font-size:.9rem;margin:0}.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}.tag{background:var(--soft);color:#405763;padding:5px 9px;border-radius:3px;font-size:.73rem}
+.project{background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:28px;margin-bottom:15px}
+.project-layout{display:grid;grid-template-columns:1fr 220px;gap:24px;align-items:center}
+.diagram{background:#f1f4f3;border:1px solid #dce4e4;border-radius:6px;padding:16px;text-align:center}
+.diagram-flow{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.diagram-node{background:#fffefa;border:1px solid #b9c9cd;border-radius:4px;padding:9px 10px;font-size:.72rem;font-weight:650;color:#345464;min-width:65px}
+.diagram-arrow{color:var(--accent);font-weight:800}
+.diagram-caption{font-size:.7rem;color:var(--muted);margin-top:10px}
+.moving-orbit{height:112px;width:112px;margin:0 auto 8px;border:1px dashed #9aafb7;border-radius:50%;position:relative;animation:orbitspin 18s linear infinite}
+.moving-orbit .center{position:absolute;inset:31px;background:#e3ecee;border-radius:50%;display:grid;place-items:center;font-size:1.45rem}
+.moving-orbit .sat{position:absolute;left:43px;top:-11px;font-size:1.2rem;transform-origin:13px 67px;animation:orbitcounter 18s linear infinite}
+@keyframes orbitspin{to{transform:rotate(360deg)}}@keyframes orbitcounter{to{transform:rotate(-360deg)}}
+.project h4{font-size:.82rem;margin:13px 0 3px;color:var(--accent)}
+.project p{margin:5px 0;color:var(--muted);font-size:.88rem}
+.project .project-icon{font-size:1.5rem;color:var(--accent)}
+.resource-link{display:inline-block;color:var(--accent);font-size:.78rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;margin:10px 12px 0 0}
+.plan-card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:22px}
+.plan-card h3{margin:8px 0}.plan-card p{font-size:.86rem;color:var(--muted);margin:0}
+.plan-diagram{margin-top:14px;padding:12px;background:#f1f4f3;border-radius:5px}.project-top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}.project h3{font-size:1.3rem;margin:7px 0}.project .project-icon{font-size:2rem}.project p{color:var(--muted);font-size:.91rem;margin:10px 0}.project h4{font-size:.86rem;margin:17px 0 5px;color:var(--accent)}.project ul{margin:5px 0 0;padding-left:19px;color:var(--muted);font-size:.88rem}.project li{padding:2px 0}.future-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.future{background:#edf1f1;border:1px solid #dce4e4;border-radius:6px;padding:22px}.future h3{margin:8px 0}.future p{font-size:.87rem;color:var(--muted);margin:0}
+.contact{background:#e6edef;border:1px solid #d6e0e2;border-radius:7px;padding:32px;display:flex;justify-content:space-between;align-items:center;gap:25px}.contact h2{font-size:2.3rem;letter-spacing:-.04em;margin:5px 0}.contact p{color:var(--muted);margin:0}.contact-links{display:flex;gap:10px;flex-wrap:wrap}.contact-links a{background:var(--accent);color:white;padding:11px 15px;border-radius:4px;font-size:.84rem;font-weight:650}.contact-links a.alt{background:var(--surface);color:var(--accent);border:1px solid #b9c7cb}
+footer{padding:25px 0;color:var(--muted);font-size:.78rem;display:flex;justify-content:space-between;gap:15px}
+.reveal{opacity:0;transform:translateY(14px);transition:.6s ease}.reveal.visible{opacity:1;transform:none}
+@media(max-width:760px){.project-layout{grid-template-columns:1fr}.diagram{max-width:100%}.navlinks{gap:12px;font-size:.76rem}.hero{grid-template-columns:1fr;padding:65px 0;gap:28px}.hero-art{height:270px;grid-row:1}.profile{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.section-head{display:block}.section-head p{margin-top:10px}.contact{align-items:flex-start;flex-direction:column}}
+@media(max-width:480px){.navlinks a:nth-child(2){display:none}.cards,.details,.timeline,.future-grid{grid-template-columns:1fr}.hero h1{font-size:3.3rem}.contact h2{font-size:1.9rem}footer{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a class="brand" href="#home">DIYA <span>PANDEY</span></a><div class="navlinks"><a href="#profile">Profile</a><a href="#skills">Skills</a><a href="#journey">Learning</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></nav>
+<header class="hero" id="home">
+<div><div class="eyebrow">Electronics & Communication Engineering · VLSI</div><h1>Diya <span>Pandey</span></h1><p class="lead">Aspiring Digital Design Engineer with an interest in VLSI, RTL design and FPGA-based systems. Building a strong foundation in programming and hardware description languages through coursework and practical projects.</p>
+<div class="hero-meta"><span class="pill">⚙️ Digital Design</span><span class="pill">🔬 VLSI & Semiconductor</span><span class="pill">💻 FPGA Exploration</span></div>
+<div class="actions"><a class="btn" href="#projects">View projects</a><a class="btn secondary" href="#contact">Contact</a></div></div>
+<div class="hero-art"><div class="chip-art"><div class="chip-core"><b>IC</b>DIGITAL<br>DESIGN</div></div><div class="orbit-label">LOGIC · RTL · SILICON</div></div>
+</header>
+<section id="profile" class="reveal">
+<div class="section-head"><div><div class="eyebrow">01 / Profile</div><h2>Personal & academic profile</h2></div><p>Academic foundation and career direction in electronics and semiconductor design.</p></div>
+<div class="profile"><div class="profile-intro"><div class="symbol">▦</div><h3>Engineering with purpose.</h3><p>I am pursuing undergraduate studies in Electronics and Communication Engineering, developing my understanding of digital systems and semiconductor technologies.</p></div>
+<div class="details">
+<div class="detail"><small>Full name</small><strong>Diya Pandey</strong></div><div class="detail"><small>University</small><strong>Lovely Professional University</strong></div>
+<div class="detail"><small>Degree</small><strong>B.Tech · Electronics & Communication Engineering</strong></div><div class="detail"><small>Specialisation interest</small><strong>VLSI & Semiconductor Technology</strong></div>
+<div class="detail"><small>Date of birth</small><strong>04 April 2008</strong></div><div class="detail"><small>Career objective</small><strong>Digital Design Engineer</strong></div>
+</div></div>
+<p style="font-size:.78rem;color:var(--muted);margin-top:12px">For public sharing, consider whether you want your full date of birth displayed.</p>
+</section>
+<section id="skills" class="reveal">
+<div class="section-head"><div><div class="eyebrow">02 / Technical capabilities</div><h2>Skills & areas of development</h2></div><p>Core skills currently being developed through academic learning and hands-on practice.</p></div>
+<div class="cards">
+<article class="card"><div class="symbol">C / C++</div><h3>Programming</h3><p>Developing programming fundamentals, structured problem-solving and logical thinking using C and C++.</p></article>
+<article class="card"><div class="symbol">〈〉</div><h3>Hardware description languages</h3><p>Learning Verilog HDL and SystemVerilog to describe and model digital hardware behaviour.</p></article>
+<article class="card"><div class="symbol">▦</div><h3>RTL coding</h3><p>Building an understanding of register-transfer-level design, digital logic and synchronous systems.</p></article>
+<article class="card"><div class="symbol">⚙</div><h3>Design tools</h3><p>Planned development in AMD Vivado and FPGA design workflows, including simulation and implementation concepts.</p></article>
+<article class="card"><div class="symbol">↗</div><h3>Communication</h3><p>Strengthening technical explanation, presentation, collaboration and documentation skills.</p></article>
+<article class="card"><div class="symbol">⌁</div><h3>Problem-solving</h3><p>Practising systematic debugging, analytical thinking and step-by-step hardware troubleshooting.</p></article>
+</div>
+</section>
+<section id="journey" class="reveal">
+<div class="section-head"><div><div class="eyebrow">03 / Learning roadmap</div><h2>Four-year learning & certification plan</h2></div><p>A progressive roadmap from engineering fundamentals to advanced digital design and a final capstone project. Planned courses are not claimed as completed certifications.</p></div>
+<div class="timeline">
+<article class="step"><div class="year">YEAR 01 · FOUNDATION</div><h3>📘 NPTEL — Core engineering concepts</h3><p>Complete a relevant NPTEL course in digital electronics, programming or electronic systems to strengthen academic fundamentals. Select a course, complete assignments and take the certification exam if eligible.</p><div class="tags"><span class="tag">Digital fundamentals</span><span class="tag">Programming</span><span class="tag">NPTEL</span></div><a class="resource-link" href="https://nptel.ac.in/" target="_blank" rel="noopener">NPTEL courses & certification ↗</a></article>
+<article class="step"><div class="year">YEAR 02 · HDL & FPGA BASICS</div><h3>🧩 AMD Vivado · Verilog · SystemVerilog</h3><p>Learn RTL description, simulation, synthesis and the introductory FPGA design flow. Build small digital modules and practise using AMD Vivado.</p><div class="tags"><span class="tag">Verilog HDL</span><span class="tag">SystemVerilog</span><span class="tag">Vivado</span></div><a class="resource-link" href="https://www.amd.com/en/developer/resources/vivado.html" target="_blank" rel="noopener">AMD Vivado learning hub ↗</a><a class="resource-link" href="https://learningcatalog-amd.netexam.com/Certification/58546/designing-fpgas-using-the-vivado-design-suite-1" target="_blank" rel="noopener">AMD Vivado course details ↗</a></article>
+<article class="step"><div class="year">YEAR 03 · VLSI SPECIALISATION</div><h3>🔬 RTL design & VLSI SoC</h3><p>Advance into RTL design practices, testbench development, verification basics and the VLSI design flow. Explore a structured course with an assessment and certificate option.</p><div class="tags"><span class="tag">RTL design</span><span class="tag">SoC concepts</span><span class="tag">Verification basics</span></div><a class="resource-link" href="https://swayamplus.education.gov.in/courses/vlsi-soc-design-using-verilog-hdl" target="_blank" rel="noopener">VLSI SoC Design course & certificate ↗</a><a class="resource-link" href="https://swayamplus.education.gov.in/courses/vlsi-verilog-hdl-handson" target="_blank" rel="noopener">Verilog HDL hands-on course ↗</a></article>
+<article class="step"><div class="year">YEAR 04 · ADVANCED DESIGN & CAPSTONE</div><h3>🚀 FPGA implementation & final project</h3><p>Strengthen FPGA design flow, timing analysis and hardware validation. Complete a substantial academic capstone, document the design and prepare a project demonstration or portfolio presentation.</p><div class="tags"><span class="tag">FPGA implementation</span><span class="tag">Timing analysis</span><span class="tag">Capstone</span></div><a class="resource-link" href="https://swayamplus.education.gov.in/courses/fpga-based-vlsi-design-essentials-from-rtl-to-real-world-system" target="_blank" rel="noopener">FPGA-based VLSI course & certificate ↗</a><a class="resource-link" href="https://www.amd.com/en/developer/browse-by-resource-type/training.html" target="_blank" rel="noopener">AMD training resources ↗</a></article>
+</div>
+</section>
+<section id="projects" class="reveal">
+<div class="section-head"><div><div class="eyebrow">04 / Practical work</div><h2>Projects & development plans</h2></div><p>Current hands-on work is presented separately from proposed projects and future development goals.</p></div>
+<div class="eyebrow" style="margin-bottom:12px">CURRENT PROJECT · IN PROGRESS</div>
+<article class="project"><div class="project-layout">
+<div><div class="project-top"><div><h3>🌱 Automatic Plant Watering System</h3></div><div class="project-icon">01</div></div>
+<p>An Arduino-based system that reads soil moisture and controls a water pump through a relay according to a programmed threshold.</p>
+<h4>Key operation</h4><p>Soil sensor → Arduino Uno → relay module → motor/pump. The controller checks the sensor reading and switches water delivery on or off based on the set condition.</p>
+<h4>What I am learning</h4><p>Sensor interfacing, analog input, conditional logic, relay control and hardware troubleshooting.</p>
+<div class="tags"><span class="tag">Arduino Uno</span><span class="tag">Soil moisture sensor</span><span class="tag">Relay + motor</span><span class="tag">C/C++</span></div></div>
+<div class="diagram"><div class="moving-orbit"><div class="center">🪴</div><span class="sat">💧</span></div><div class="diagram-flow"><span class="diagram-node">Soil sensor</span><span class="diagram-arrow">→</span><span class="diagram-node">Arduino</span></div><div class="diagram-flow" style="margin-top:7px"><span class="diagram-node">Relay</span><span class="diagram-arrow">→</span><span class="diagram-node">Motor</span></div><div class="diagram-caption">Simplified system block diagram</div></div>
+</div></article>
+<div class="eyebrow" style="margin:30px 0 12px">FUTURE / PLANNED PROJECTS</div>
+<div class="future-grid">
+<article class="plan-card"><div class="moving-orbit"><div class="center">📡</div><span class="sat">⚙️</span></div><div class="year">PLANNED PROJECT 01</div><h3>FPGA-Based Radar Signal Processing System</h3><p><strong>Purpose:</strong> Study how selected radar signal-processing concepts can be represented as digital hardware blocks on an FPGA.</p><p><strong>Future plan:</strong> Learn signal-processing fundamentals, model a simplified data path, write RTL modules, simulate test cases, then explore synthesis and FPGA implementation.</p><div class="plan-diagram"><div class="diagram-flow"><span class="diagram-node">Sample data</span><span class="diagram-arrow">→</span><span class="diagram-node">FPGA processing</span><span class="diagram-arrow">→</span><span class="diagram-node">Output</span></div><div class="diagram-caption">High-level learning block diagram</div></div><div class="tags"><span class="tag">FPGA</span><span class="tag">RTL</span><span class="tag">DSP fundamentals</span></div></article>
+<article class="plan-card"><div class="moving-orbit"><div class="center">🛠️</div><span class="sat">🔎</span></div><div class="year">PLANNED PROJECT 02</div><h3>Electronic Hardware Fault Detection</h3><p><strong>Purpose:</strong> Explore how electronic systems can monitor operating conditions and identify abnormal behaviour.</p><p><strong>Future plan:</strong> Define measurable status inputs, establish normal operating ranges, develop simple diagnostic logic, simulate fault scenarios and display a clear status alert.</p><div class="plan-diagram"><div class="diagram-flow"><span class="diagram-node">Status inputs</span><span class="diagram-arrow">→</span><span class="diagram-node">Diagnostic logic</span><span class="diagram-arrow">→</span><span class="diagram-node">Alert</span></div><div class="diagram-caption">High-level diagnostic block diagram</div></div><div class="tags"><span class="tag">Digital logic</span><span class="tag">Monitoring</span><span class="tag">Diagnostics</span></div></article>
+</div>
+<p style="font-size:.78rem;color:var(--muted);margin-top:12px">The two future projects are proposed learning goals; the diagrams show high-level concepts, not completed hardware designs.</p>
+</section>
+<section id="contact" class="reveal">
+<div class="contact"><div><div class="eyebrow">05 / Get in touch</div><h2>Let's connect. ✉️</h2><p>For academic discussions, project collaboration and professional networking.</p></div><div class="contact-links"><a href="mailto:diyaaa0415@gmail.com">Email Diya ↗</a><a class="alt" href="https://www.linkedin.com/in/diya-pandey-545a91428/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></div>
+</section>
+<footer><span>© 2026 Diya Pandey</span><span>⚙️ Electronics · VLSI · Digital Design</span></footer>
+</div>
+<script>
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
